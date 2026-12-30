@@ -1,4 +1,4 @@
-name: Qt CI
+name: Build
 on: [push, pull_request]
 
 jobs:
@@ -6,19 +6,16 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-
+      
       - name: Install Qt
         uses: jurplel/install-qt-action@v4
         with:
-          version: '5.12.0'
-          arch: 'win64_msvc2022_64'
-          cache: true
-
-      - name: Setup MSVC
-        uses: ilammy/msvc-dev-cmd@v1
-
-      - name: Build with qmake
+          version: 5.12.0
+          arch: win64_msvc2017_64
+      
+      - name: Build
         shell: cmd
         run: |
+          call "C:\Program Files (x86)\Microsoft Visual Studio\2019\Enterprise\VC\Auxiliary\Build\vcvarsall.bat" x64
           qmake
           nmake
