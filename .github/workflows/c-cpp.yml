@@ -17,5 +17,5 @@ jobs:
       
       - name: Build
         run: |
-          qmake HTYPaint.pro
+          qmake -o Makefile HTYPaint.pro
           make
