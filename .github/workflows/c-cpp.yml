@@ -14,5 +14,5 @@ jobs:
       
       - name: Build
         run: |
-          cmake -S . -B build
-          cmake --build build
+          qmake HTYPaint.pro
+          make
