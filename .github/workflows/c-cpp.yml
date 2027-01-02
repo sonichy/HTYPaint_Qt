@@ -18,4 +18,5 @@ jobs:
       - name: Build
         run: |
           qmake -o Makefile HTYPaint.pro
+          sed -i 's/^ */\t/' Makefile.Release
           make
